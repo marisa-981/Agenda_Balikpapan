@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+define('LARAVEL_START', microtime(true));
+
+require __DIR__.'/vendor/autoload.php';
+
+$builder = require_once __DIR__.'/bootstrap/app.php';
+
+// Panggil create() untuk mendapatkan Application instance
+$app = $builder->create();
+
+// Jalankan kernel secara manual
+$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+
+$status = $kernel->handle(
+    $input = new Symfony\Component\Console\Input\ArgvInput,
+    new Symfony\Component\Console\Output\ConsoleOutput
+);
+
+$kernel->terminate($input, $status);
+
+exit($status);
