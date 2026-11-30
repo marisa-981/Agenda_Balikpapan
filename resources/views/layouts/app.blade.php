@@ -97,6 +97,23 @@
         /* LINK WARNANYA JUGA IKUT EMERALD DI HALAMAN PUBLIK */
         a { color: var(--emerald-primary); text-decoration: none; }
         a:hover { color: var(--emerald-dark); }
+
+        /* ✅ FIX DROPDOWN PANAH BERTUMPUK DI DARK MODE */
+        select.form-control,
+        select.form-select {
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            
+            /* Ganti panah glitch dengan ikon SVG putih yang rapi */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 1rem center !important;
+            background-size: 12px !important;
+            
+            /* Pastikan padding kanan cukup agar teks tidak menutupi panah */
+            padding-right: 2.5rem !important;
+        }
     </style>
 </head>
 <body>
