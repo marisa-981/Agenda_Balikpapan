@@ -22,7 +22,7 @@
             --emerald-primary: #059669;
             --emerald-dark: #047857;
             --cream-bg: #FDFBF7;
-            --torino-red: #991b1b; /* Disimpan sebagai cadangan jika diperlukan di masa depan */
+            --torino-red: #991b1b;
             --text-warm: #6B655B;
         }
 
@@ -37,7 +37,7 @@
 
         .navbar-brand img { height: 35px; margin-right: 8px; }
         
-        /* ✅ NAVBAR EMERALD GREEN SOLID (SERAGAM DENGAN TOMBOL LIHAT AGENDA) */
+        /* ✅ NAVBAR EMERALD GREEN SOLID */
         .navbar-torino {
             background-color: var(--emerald-primary) !important; 
             box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
@@ -87,32 +87,39 @@
         .text-primary { color: var(--emerald-primary) !important; }
         .bg-primary { background-color: var(--emerald-primary) !important; }
         
-        /* ✅ STYLE KHUSUS TABLE ADMIN JADI HIJAU EMERALD (SERAGAM DENGAN NAVBAR) */
+        /* ✅ STYLE KHUSUS TABLE ADMIN JADI HIJAU EMERALD */
         .table thead th {
-            background-color: var(--emerald-primary) !important; /* Warna Hijau Emerald Solid */
+            background-color: var(--emerald-primary) !important;
             color: white !important;
-            border-bottom: 2px solid var(--emerald-dark); /* Border bawah hijau lebih gelap */
+            border-bottom: 2px solid var(--emerald-dark);
         }
         
         /* LINK WARNANYA JUGA IKUT EMERALD DI HALAMAN PUBLIK */
         a { color: var(--emerald-primary); text-decoration: none; }
         a:hover { color: var(--emerald-dark); }
 
-        /* ✅ FIX DROPDOWN PANAH BERTUMPUK DI DARK MODE */
+        /* ✅ FIX DROPDOWN PANAH BERTUMPUK - VERSI AGRESIF FINAL */
         select.form-control,
-        select.form-select {
+        select.form-select,
+        select {
+            /* 1. PAKSA HILANGKAN SEMUA PANAH DEFAULT BROWSER */
             appearance: none !important;
             -webkit-appearance: none !important;
             -moz-appearance: none !important;
             
-            /* Ganti panah glitch dengan ikon SVG putih yang rapi */
+            /* 2. RESET BACKGROUND IMAGE APA PUN YANG MENUMPUK (INI KUNCINYA!) */
+            background-image: none !important; 
+            
+            /* 3. TERAPKAN PANAH CUSTOM BARU DENGAN BACKGROUND SOLID */
+            background-color: #1e293b !important;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") !important;
             background-repeat: no-repeat !important;
             background-position: right 1rem center !important;
             background-size: 12px !important;
             
-            /* Pastikan padding kanan cukup agar teks tidak menutupi panah */
+            /* 4. PASTIKAN TEKS TIDAK NABRAK PANAH */
             padding-right: 2.5rem !important;
+            color: #ffffff !important;
         }
     </style>
 </head>
